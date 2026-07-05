@@ -1,0 +1,8 @@
+{
+  "name": "Social xx",
+  "description": "Premium curation platform of cinematic videography, portrait visuals, and real-time updates by abuhu.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

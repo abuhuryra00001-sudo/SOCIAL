@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Bebas+Neue&family=Cinzel:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-outfit: "Outfit", sans-serif;
+  --font-serif-lux: "Playfair Display", serif;
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-cinzel: "Cinzel", serif;
+}
+
+/* Custom styles for video overlays and smooth scroll */
+html, body {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  background-color: #020617; /* Slate-950 prevents any white screens when swiping / elastic scrolling */
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* Hide scrollbars for modern responsive scroll layouts */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Verification Badge and Floating Heart Keyframe Animations */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+  }
+  100% {
+    transform: translateX(100%) skewX(-15deg);
+  }
+}
+
+@keyframes bgflow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-50px) scale(1.3) rotate(15deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-100px) scale(0.8) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite linear;
+}
+
+.animate-bgflow {
+  animation: bgflow 4s linear infinite;
+}
+
+.animate-float-heart {
+  animation: floatHeart 1s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* Custom Themes support */
+body.theme-neon-indigo {
+  --theme-bg: #030712;
+  --theme-accent: #6366f1;
+  --theme-glow: rgba(99, 102, 241, 0.15);
+}
+body.theme-classic-dark {
+  --theme-bg: #0f172a;
+  --theme-accent: #3b82f6;
+  --theme-glow: rgba(59, 130, 246, 0.15);
+}
+body.theme-emerald-mint {
+  --theme-bg: #022c22;
+  --theme-accent: #34d399;
+  --theme-glow: rgba(52, 211, 153, 0.15);
+}
+body.theme-sunset-rose {
+  --theme-bg: #1e0b1c;
+  --theme-accent: #f43f5e;
+  --theme-glow: rgba(244, 63, 94, 0.15);
+}
+body.theme-cyberpunk-gold {
+  --theme-bg: #0c0a09;
+  --theme-accent: #fbbf24;
+  --theme-glow: rgba(251, 191, 36, 0.15);
+}
+
+body {
+  background-color: var(--theme-bg, #030712);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+

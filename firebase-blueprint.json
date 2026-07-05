@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "Post": {
+      "title": "Post",
+      "description": "A publication post representing a curated video, image, or text status",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "embedUrl": {
+          "type": "string"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": [
+            "16:9",
+            "9:16"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "video",
+            "image",
+            "text",
+            "voice"
+          ]
+        },
+        "hashtags": {
+          "type": "array"
+        },
+        "views": {
+          "type": "integer"
+        },
+        "likes": {
+          "type": "integer"
+        },
+        "comments": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "views",
+        "likes",
+        "comments",
+        "createdAt"
+      ]
+    },
+    "SlideItem": {
+      "title": "SlideItem",
+      "description": "An image banner slide for the slideshow",
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "title"
+      ]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Customizable admin profile configuration including name, picture, and tick style",
+      "type": "object",
+      "properties": {
+        "adminName": {
+          "type": "string"
+        },
+        "adminPhotoUrl": {
+          "type": "string"
+        },
+        "tickStyle": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "neon",
+            "golden",
+            "emerald",
+            "mystic",
+            "ruby",
+            "rainbow"
+          ]
+        }
+      },
+      "required": [
+        "adminName",
+        "adminPhotoUrl",
+        "tickStyle"
+      ]
+    },
+    "GuestMessage": {
+      "title": "GuestMessage",
+      "description": "A signed community message board note with status tags and dynamic reactions",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "tag": {
+          "type": "string",
+          "enum": ["fan", "feedback", "request", "collab"]
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "integer"
+        },
+        "reactions": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "message",
+        "tag",
+        "avatar",
+        "createdAt",
+        "reactions"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with login and status details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "name": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "online": { "type": "boolean" },
+        "lastSeen": { "type": "integer" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "username",
+        "name",
+        "photoUrl",
+        "online",
+        "lastSeen",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An end-to-end encrypted personal message or support message",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "isEncrypted": { "type": "boolean" },
+        "recipientId": { "type": "string" }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "text",
+        "createdAt",
+        "isEncrypted",
+        "recipientId"
+      ]
+    }
+  },
+  "firestore": {
+    "posts": {
+      "schema": "Post",
+      "description": "Curated videos, images, and text status publications"
+    },
+    "slides": {
+      "schema": "SlideItem",
+      "description": "Slideshow banner items displayed at the top of the feed"
+    },
+    "settings": {
+      "schema": "AdminSettings",
+      "description": "Dynamic configurations for the admin control center"
+    },
+    "guestbook": {
+      "schema": "GuestMessage",
+      "description": "User feedback, suggestions, and collaborative notes for the creator"
+    },
+    "users": {
+      "schema": "UserProfile",
+      "description": "User profiles database"
+    },
+    "messages": {
+      "schema": "ChatMessage",
+      "description": "Secure direct messages"
+    }
+  }
+}
