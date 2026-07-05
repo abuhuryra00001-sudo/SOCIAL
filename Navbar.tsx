@@ -1,7 +1,7 @@
 import React from "react";
 import { Sun, Moon, Settings, LogOut, Video, Image, Grid, Search, FileText, Mic, Heart, User, Home, Flame, Sparkles, Film, Award, Shield, Globe, Crown, Star, Play, Music, Camera, MessageSquare, Users, Zap, Smartphone, Bell, MoreVertical, MoreHorizontal } from "lucide-react";
-import { UserProfile, AdminSettings } from "../types";
-import { playSound } from "../utils/sound";
+import { UserProfile, AdminSettings } from "./types";
+import { playSound } from "./sound";
 
 export function AppLogo({ logo, logoUrl, className = "w-9 h-9 select-none shrink-0" }: { logo?: string; logoUrl?: string; className?: string }) {
   if (logoUrl && logoUrl.trim() !== "") {

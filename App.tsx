@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from "react";
-import Navbar from "./components/Navbar";
-import PasscodeModal from "./components/PasscodeModal";
-import AdminPanel from "./components/AdminPanel";
-import PostCard from "./components/PostCard";
-import Slideshow from "./components/Slideshow";
-import VerifiedTick from "./components/VerifiedTick";
-import StandalonePlayer from "./components/StandalonePlayer";
-import Guestbook from "./components/Guestbook";
+import Navbar from "./Navbar";
+import PasscodeModal from "./PasscodeModal";
+import AdminPanel from "./AdminPanel";
+import PostCard from "./PostCard";
+import Slideshow from "./Slideshow";
+import VerifiedTick from "./VerifiedTick";
+import StandalonePlayer from "./StandalonePlayer";
+import Guestbook from "./Guestbook";
 import { INITIAL_SLIDES } from "./initialData";
 import { Post, SlideItem, AdminSettings, UserProfile } from "./types";
 import { motion, AnimatePresence } from "motion/react";
@@ -14,11 +14,11 @@ import { ArrowLeft, ShieldCheck, ShieldAlert, RefreshCw, HelpCircle, Eye, Heart,
 import { db, auth } from "./firebase";
 import { signOut } from "firebase/auth";
 import { collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, increment, arrayUnion, arrayRemove, getDoc, query, orderBy } from "firebase/firestore";
-import { playSound, setSoundSilenced } from "./utils/sound";
-import AuthModal from "./components/AuthModal";
-import ChatSystem from "./components/ChatSystem";
-import CommunityDrawer from "./components/CommunityDrawer";
-import SettingsScreen from "./components/SettingsScreen";
+import { playSound, setSoundSilenced } from "./sound";
+import AuthModal from "./AuthModal";
+import ChatSystem from "./ChatSystem";
+import CommunityDrawer from "./CommunityDrawer";
+import SettingsScreen from "./SettingsScreen";
 
 export default function App() {
   // Admin access states
@@ -257,7 +257,7 @@ export default function App() {
   // Real-time Admin Settings state & sync
   const [adminSettings, setAdminSettings] = useState<AdminSettings>({
     adminName: "huryra",
-    adminPhotoUrl: "/src/assets/images/admin_profile_1782843481496.jpg",
+    adminPhotoUrl: "/admin_profile_1782843481496.jpg",
     tickStyle: "neon",
     appName: "Social xx",
     appFont: "sans",
@@ -277,7 +277,7 @@ export default function App() {
           const data = docSnap.data();
           setAdminSettings({
             adminName: data.adminName || "huryra",
-            adminPhotoUrl: data.adminPhotoUrl || "/src/assets/images/admin_profile_1782843481496.jpg",
+            adminPhotoUrl: data.adminPhotoUrl || "/admin_profile_1782843481496.jpg",
             tickStyle: data.tickStyle || "classic",
             appName: data.appName || "Social xx",
             appFont: data.appFont || "sans",
@@ -290,7 +290,7 @@ export default function App() {
           // Auto-seed default settings
           setDoc(doc(db, "settings", "admin"), {
             adminName: "huryra",
-            adminPhotoUrl: "/src/assets/images/admin_profile_1782843481496.jpg",
+            adminPhotoUrl: "/admin_profile_1782843481496.jpg",
             tickStyle: "neon",
             appName: "Social xx",
             appFont: "sans",
@@ -1617,7 +1617,7 @@ export default function App() {
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     // fallbacks
-                    (e.target as HTMLImageElement).src = "/src/assets/images/admin_profile_1782843481496.jpg";
+                    (e.target as HTMLImageElement).src = "/admin_profile_1782843481496.jpg";
                   }}
                 />
                 {/* Hover overlay icon */}
@@ -1718,7 +1718,7 @@ export default function App() {
                 className="max-w-full max-h-[70vh] object-contain rounded-t-2xl select-none"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/src/assets/images/admin_profile_1782843481496.jpg";
+                  (e.target as HTMLImageElement).src = "/admin_profile_1782843481496.jpg";
                 }}
               />
               

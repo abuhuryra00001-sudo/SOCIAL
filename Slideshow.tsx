@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { SlideItem } from "../types";
+import { SlideItem } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { resolvePostUrls, getGoogleDriveId } from "../utils";
+import { resolvePostUrls, getGoogleDriveId } from "./utils";
 
 interface SlideshowProps {
   slides: SlideItem[];

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { db, auth } from "../firebase";
+import { db, auth } from "./firebase";
 import { collection, onSnapshot, doc, addDoc, deleteDoc, updateDoc, increment, query, orderBy } from "firebase/firestore";
-import { playSound } from "../utils/sound";
+import { playSound } from "./sound";
 import { motion, AnimatePresence } from "motion/react";
 import { MessageSquare, Send, Trash2, Heart, Sparkles, Star, Users, ThumbsUp, HelpCircle, Lock } from "lucide-react";
-import { UserProfile } from "../types";
+import { UserProfile } from "./types";
 
 enum OperationType {
   CREATE = 'create',

@@ -4,7 +4,7 @@
   "description": "Premium curation platform of cinematic videography, portrait visuals, and real-time updates by abuhu.",
   "icons": [
     {
-      "src": "/src/assets/images/social_xx_logo_1783143523993.jpg",
+      "src": "/social_xx_logo_1783143523993.jpg",
       "type": "image/jpeg",
       "sizes": "512x512",
       "purpose": "any maskable"

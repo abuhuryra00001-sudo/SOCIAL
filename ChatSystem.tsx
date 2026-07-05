@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
 import { collection, onSnapshot, addDoc, query, where, orderBy, doc, updateDoc, setDoc } from "firebase/firestore";
-import { db, handleFirestoreError, OperationType } from "../firebase";
-import { UserProfile, ChatMessage } from "../types";
+import { db, handleFirestoreError, OperationType } from "./firebase";
+import { UserProfile, ChatMessage } from "./types";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   MessageSquare, Send, Shield, Lock, Search, User as UserIcon, 
   Sparkles, ShieldCheck, HelpCircle, Eye, CheckCheck, Compass, 
   PhoneCall, Star, AlertCircle, X, MessageCircle
 } from "lucide-react";
-import { encryptMessage, decryptMessage, getChatId } from "../utils/e2ee";
-import { playSound } from "../utils/sound";
+import { encryptMessage, decryptMessage, getChatId } from "./e2ee";
+import { playSound } from "./sound";
 
 interface ChatSystemProps {
   currentUserProfile: UserProfile | null;
@@ -146,7 +146,7 @@ export default function ChatSystem({
         email: "admin@studio.com",
         username: adminName.toLowerCase(),
         name: `Admin Curator (${adminName})`,
-        photoUrl: "/src/assets/images/admin_profile_1782843481496.jpg",
+        photoUrl: "/admin_profile_1782843481496.jpg",
         online: true,
         lastSeen: Date.now(),
         createdAt: 0
@@ -415,7 +415,7 @@ export default function ChatSystem({
                   const isRecipientAdmin = recipient === "admin";
                   const rName = isRecipientAdmin ? `Creator (${adminName})` : (recipient as UserProfile).name;
                   const rUser = isRecipientAdmin ? "admin" : (recipient as UserProfile).username;
-                  const rPhoto = isRecipientAdmin ? "/src/assets/images/admin_profile_1782843481496.jpg" : (recipient as UserProfile).photoUrl;
+                  const rPhoto = isRecipientAdmin ? "/admin_profile_1782843481496.jpg" : (recipient as UserProfile).photoUrl;
                   const rOnline = isRecipientAdmin ? true : (recipient as UserProfile).online;
                   
                   const isSelected = isRecipientAdmin 
