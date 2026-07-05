@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { X, MessageSquare, Sparkles, Users, User, ArrowLeft } from "lucide-react";
-import { UserProfile } from "../types";
-import { playSound } from "../utils/sound";
+import { UserProfile } from "./types";
+import { playSound } from "./sound";
 import Guestbook from "./Guestbook";
 import ChatSystem from "./ChatSystem";
-import { db, handleFirestoreError, OperationType } from "../firebase";
+import { db, handleFirestoreError, OperationType } from "./firebase";
 import { collection, onSnapshot } from "firebase/firestore";
 
 interface CommunityDrawerProps {

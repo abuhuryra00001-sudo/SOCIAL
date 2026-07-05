@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { User, Mail, Lock, Settings, Edit2, Check, RefreshCw, LogOut, ArrowRight, Camera, ShieldAlert } from "lucide-react";
-import { auth, db } from "../firebase";
+import { auth, db } from "./firebase";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "firebase/auth";
 import { doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, addDoc } from "firebase/firestore";
-import { UserProfile } from "../types";
-import { resolveGoogleDriveUrl } from "../utils/e2ee";
-import { playSound } from "../utils/sound";
+import { UserProfile } from "./types";
+import { resolveGoogleDriveUrl } from "./e2ee";
+import { playSound } from "./sound";
 
 interface AuthModalProps {
   isOpen: boolean;

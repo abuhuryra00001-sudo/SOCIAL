@@ -20,7 +20,7 @@ import {
   Download,
   ArrowDownToLine
 } from "lucide-react";
-import { playSound } from "../utils/sound";
+import { playSound } from "./sound";
 
 interface SettingsScreenProps {
   activeTheme: string;
@@ -482,7 +482,7 @@ export default function SettingsScreen({
             <div className="space-y-3 mb-5">
               {/* PRIMARY DOWNLOAD APK BUTTON */}
               <a
-                href="/installer/app-release.apk"
+                href="/app-release.apk"
                 download="Social_XX_App.apk"
                 onClick={() => playSound("success")}
                 className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-black tracking-wide text-center uppercase transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/30 cursor-pointer border-none"
@@ -493,7 +493,7 @@ export default function SettingsScreen({
 
               {/* SECONDARY README MANUAL BUTTON */}
               <a
-                href="/installer/README.txt"
+                href="/README.txt"
                 download="Installation_Manual.txt"
                 onClick={() => playSound("click")}
                 className="w-full py-2 px-4 bg-slate-150/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-[11px] font-bold text-center transition-all flex items-center justify-center gap-2 cursor-pointer border-none"

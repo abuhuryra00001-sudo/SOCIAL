@@ -3,10 +3,10 @@ import {
   Play, Pause, Heart, Eye, Download, MessageSquare, Send, Film, Share2, 
   Check, ExternalLink, RefreshCw, ArrowLeft, Loader2, AlertCircle, FolderOpen 
 } from "lucide-react";
-import { Post, AdminSettings } from "../types";
-import { db } from "../firebase";
+import { Post, AdminSettings } from "./types";
+import { db } from "./firebase";
 import { doc, onSnapshot, updateDoc, increment, arrayUnion, arrayRemove } from "firebase/firestore";
-import { playSound } from "../utils/sound";
+import { playSound } from "./sound";
 import VerifiedTick from "./VerifiedTick";
 
 interface StandalonePlayerProps {
@@ -504,11 +504,11 @@ export default function StandalonePlayer({ postId, onClose, adminSettings, isAdm
         <div className="p-5 border-b border-slate-850">
           <div className="flex items-center gap-2.5 mb-3">
             <img
-              src={adminSettings.adminPhotoUrl || "/src/assets/images/admin_profile_1782843481496.jpg"}
+              src={adminSettings.adminPhotoUrl || "/admin_profile_1782843481496.jpg"}
               alt="Admin Profile"
               className="w-10 h-10 rounded-full object-cover border border-indigo-500/30 shadow-sm"
               onError={(e) => {
-                e.currentTarget.src = "/src/assets/images/admin_profile_1782843481496.jpg";
+                e.currentTarget.src = "/admin_profile_1782843481496.jpg";
               }}
             />
             <div>

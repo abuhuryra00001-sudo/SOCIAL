@@ -1,13 +1,13 @@
 import React, { useState, useRef } from "react";
 import { Play, Pause, Heart, Eye, EyeOff, Download, Maximize2, MessageSquare, Send, Film, Image as ImageIcon, Share2, BadgeCheck, Check, ExternalLink, Mic, Square, Volume2, Trash2, BarChart3, TrendingUp, Sparkles, Smartphone, AlertCircle, FolderOpen, HelpCircle, Info, RefreshCw, Clock, Lock } from "lucide-react";
-import { Post, AdminSettings } from "../types";
+import { Post, AdminSettings } from "./types";
 import VerifiedTick from "./VerifiedTick";
-import { db } from "../firebase";
+import { db } from "./firebase";
 import { doc, updateDoc } from "firebase/firestore";
 
-import { triggerDownload, getYouTubeId, getGoogleDriveId, getVimeoId } from "../utils";
+import { triggerDownload, getYouTubeId, getGoogleDriveId, getVimeoId } from "./utils";
 import { motion, AnimatePresence } from "motion/react";
-import { playSound } from "../utils/sound";
+import { playSound } from "./sound";
 
 interface PostCardProps {
   key?: string;
@@ -40,7 +40,7 @@ export default function PostCard({
   onCheckBlockedFeature,
 }: PostCardProps) {
   const adminName = adminSettings?.adminName || "huryra";
-  const adminPhotoUrl = adminSettings?.adminPhotoUrl || "/src/assets/images/admin_profile_1782843481496.jpg";
+  const adminPhotoUrl = adminSettings?.adminPhotoUrl || "/admin_profile_1782843481496.jpg";
   const tickStyle = adminSettings?.tickStyle || "neon";
   
   // Real-time ticking state for premiere countdown and custom toggles
@@ -476,7 +476,7 @@ export default function PostCard({
                 alt={adminName} 
                 referrerPolicy="no-referrer"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/src/assets/images/admin_profile_1782843481496.jpg";
+                  (e.target as HTMLImageElement).src = "/admin_profile_1782843481496.jpg";
                 }}
               />
             </div>

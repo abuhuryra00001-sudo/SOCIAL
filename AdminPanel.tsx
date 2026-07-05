@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Post, SlideItem, AdminSettings, UserProfile, ChatMessage } from "../types";
-import { detectImageAspectRatio, resolvePostUrls } from "../utils";
+import { Post, SlideItem, AdminSettings, UserProfile, ChatMessage } from "./types";
+import { detectImageAspectRatio, resolvePostUrls } from "./utils";
 import { Plus, Trash2, Eye, Heart, FileText, Loader2, Check, LayoutGrid, Image as ImageIcon, MessageSquare, Mic, Square, Volume2, Play, Pause, BarChart3, ChevronDown, ChevronUp, Share2, Settings, User, BadgeCheck, Sparkles, AlertCircle, Send, Users, Ban, Search, Clock, ShieldAlert, Radio, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import VerifiedTick from "./VerifiedTick";
-import { playSound } from "../utils/sound";
-import { db, handleFirestoreError, OperationType } from "../firebase";
+import { playSound } from "./sound";
+import { db, handleFirestoreError, OperationType } from "./firebase";
 import { collection, onSnapshot, addDoc, doc, updateDoc, deleteDoc } from "firebase/firestore";
 
 interface AdminPanelProps {
@@ -475,7 +475,7 @@ export default function AdminPanel({
             {/* Elegant Profile Header Card */}
             <div className="flex items-center gap-3 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-2xl border border-slate-150 dark:border-slate-800/40 shadow-xs shrink-0 self-start sm:self-auto">
               <div className="w-11 h-11 rounded-xl overflow-hidden border border-indigo-100 dark:border-indigo-900/30 shadow-xs shrink-0 bg-slate-100 flex items-center justify-center">
-                <img src={adminSettings.adminPhotoUrl} className="w-full h-full object-cover" alt={adminSettings.adminName} referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).src = "/src/assets/images/admin_profile_1782843481496.jpg" }} />
+                <img src={adminSettings.adminPhotoUrl} className="w-full h-full object-cover" alt={adminSettings.adminName} referrerPolicy="no-referrer" onError={(e) => { (e.target as HTMLImageElement).src = "/admin_profile_1782843481496.jpg" }} />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -1781,11 +1781,11 @@ export default function AdminPanel({
 
                   <div className="relative mb-4 mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 border border-indigo-500/30 dark:border-indigo-500/50 bg-slate-50 dark:bg-slate-950 shadow-md overflow-hidden">
                     <img
-                      src={settingsPhotoUrl || "/src/assets/images/admin_profile_1782843481496.jpg"}
+                      src={settingsPhotoUrl || "/admin_profile_1782843481496.jpg"}
                       alt="Profile preview"
                       className="w-full h-full object-cover rounded-full"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/src/assets/images/admin_profile_1782843481496.jpg";
+                        (e.target as HTMLImageElement).src = "/admin_profile_1782843481496.jpg";
                       }}
                       referrerPolicy="no-referrer"
                     />
